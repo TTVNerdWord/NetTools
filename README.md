@@ -47,4 +47,4 @@ dpkg -i /path/to/com.nerdword.nettools_1.1.5_iphoneos-arm64.deb
 You can also open the `.deb` in Filza. After installing, run `nethelp`. Use
 NetTools only on networks you own or have permission to test.
 
-App developed by Claude Sonnet 5.5 and Deepseek 4.1 Flash 1214.
+App developed by Claude Sonnet 5.5 and Deepseek 4.1 Flash 1214. Name was decided by me and is unrelated to the Linux NetTools I just found out exists.
