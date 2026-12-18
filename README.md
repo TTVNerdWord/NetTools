@@ -7,11 +7,6 @@ Run `nethelp` after installing to see every command. Most commands need root,
 because nmap uses raw sockets. Scan results are written to
 `/var/mobile/Documents/NetTools`.
 
-NetTools does not contain any network addresses, MAC addresses, device names,
-or other device-specific identifiers. It detects those at runtime. It assumes
-the standard rootless iOS paths (`/var/jb`, `/var/mobile`) and that Wi-Fi is
-the `en0` interface, as is standard on iOS.
-
 ## Features
 
 - Scan the whole local network with `scannet [ports] [-OS]`, or one device
@@ -52,37 +47,4 @@ dpkg -i /path/to/com.nerdword.nettools_1.1.5_iphoneos-arm64.deb
 You can also open the `.deb` in Filza. After installing, run `nethelp`. Use
 NetTools only on networks you own or have permission to test.
 
-## Build with Theos
-
-```sh
-export THEOS=~/theos
-export PATH="$THEOS/bin:$PATH"
-cd NetTools
-make clean package FINALPACKAGE=1
-```
-
-The rootless `.deb` is written to `packages/`. Check it with:
-
-```sh
-dpkg-deb -I packages/com.nerdword.nettools_*_iphoneos-arm64.deb
-dpkg-deb -c packages/com.nerdword.nettools_*_iphoneos-arm64.deb
-```
-
-If Theos reports bad permissions for `postinst`, run
-`chmod 755 layout/DEBIAN/postinst` and build again.
-
-## Test
-
-```sh
-bash tests/run.sh
-zsh tests/run.sh
-```
-
-The tests use fake iOS commands and a fake nmap, so they do not require a
-rootless device or touch a real network.
-
-Developer notes are in [HANDOFF.md](HANDOFF.md).
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+App developed by Claude Sonnet 5.5 and Deepseek 4.1 Flash 1214.
