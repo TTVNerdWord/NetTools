@@ -1,0 +1,8 @@
+#!/bin/sh
+for RC in /var/mobile/.zshrc /var/mobile/.bashrc; do
+    [ -f "$RC" ] && sed -i.bak '/# nettools$/d' "$RC" && rm -f "$RC.bak"
+done
+[ -f /var/jb/etc/nettools.conf ] || { mkdir -p /var/jb/etc && cp /var/jb/usr/local/share/nettools/settings.default /var/jb/etc/nettools.conf; }
+sed -i -e 's/^\( *\)rate_scanmore\( *=\)/\1rate_scannet_more\2/' -e 's/^\( *\)rate_scanall\( *=\)/\1rate_scannet_all\2/' -e 's/^\( *\)hosttimeout_scanmore\( *=\)/\1hosttimeout_scannet_more\2/' -e 's/^\( *\)hosttimeout_scanall\( *=\)/\1hosttimeout_scannet_all\2/' /var/jb/etc/nettools.conf 2>/dev/null
+echo "NetTools installed. Type: nethelp"
+exit 0

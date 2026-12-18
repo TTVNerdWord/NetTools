@@ -1,0 +1,14 @@
+#!/var/jb/bin/sh
+cmd="${0##*/}"
+[ "$cmd" = "nettools" ] && cmd="nethelp"
+if [ "$cmd" != "nethelp" ] && [ "$(id -u)" != "0" ]; then
+    printf '\033[1;31m[!] %s needs root. Run as root (su or sudo) and try again.\033[0m\n' "$cmd" >&2
+    exit 1
+fi
+for sh in /var/jb/bin/zsh /var/jb/usr/bin/zsh /var/jb/bin/bash /var/jb/usr/bin/bash; do
+    if [ -x "$sh" ]; then
+        exec "$sh" -c '. /var/jb/usr/local/share/nettools/nettools.sh; c="$1"; shift; "$c" "$@"' nettools "$cmd" "$@"
+    fi
+done
+echo "NetTools needs zsh or bash. Run: apt install zsh" >&2
+exit 1

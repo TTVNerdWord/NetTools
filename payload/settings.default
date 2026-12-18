@@ -1,0 +1,25 @@
+# NetTools settings.
+# One setting per line, whole numbers only. Changes apply the next time you run a command.
+#
+# If a network is slow, flaky, or rate-limits you (missed ports, devices that stop answering),
+# lower the rates and raise timeout_ms. For faster scans on a good network, do the opposite.
+
+# How long to wait for a reply to a single probe, in milliseconds (1 or higher).
+timeout_ms=600
+
+# How many extra times to retry a probe that got no reply (0 or higher).
+retries=2
+
+# Target probes per second. scannet picks one by how many ports it scans:
+# rate_scannet for up to 100 ports, rate_scannet_more for 101 to 10,000 ports (like top1000),
+# rate_scannet_all for more than 10,000 ports (like all).
+rate_scannet=500
+rate_scannet_more=1500
+rate_scannet_all=3000
+rate_scanip=3000
+rate_scanos=1000
+
+# Longest time to spend on one device, in seconds (1 or higher).
+# hosttimeout_scannet_more applies to scannet scans of 101 to 10,000 ports, hosttimeout_scannet_all to more than 10,000.
+hosttimeout_scannet_more=300
+hosttimeout_scannet_all=600

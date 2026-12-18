@@ -1,0 +1,14 @@
+Package: com.nerdword.nettools
+Name: NetTools
+Version: 1.1.5
+Architecture: iphoneos-arm64
+Author: NerdWord <nerdwordtwitch@gmail.com>
+Maintainer: NerdWord <nerdwordtwitch@gmail.com>
+Depends: nmap, curl, netcat, coreutils, zsh | bash
+Recommends: inetutils, tcpdump
+Section: Networking
+Homepage: https://github.com/TTVNerdWord/NetTools
+Description: LAN scanner shell tools for NewTerm 3 (rootless)
+ Scan your Wi-Fi for devices, open ports, operating systems and web services.
+ Commands work right after install with no setup, and nethelp lists them all.
+ Root is required for every command except nethelp, and results are saved to /var/mobile/Documents/NetTools.
