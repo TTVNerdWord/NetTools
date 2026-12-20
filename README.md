@@ -35,6 +35,10 @@ Run scans as root in NewTerm 3. `nethelp` is the only command that does not requ
 
 Scan results are saved in `/var/mobile/Documents/NetTools`. Settings live in `/var/jb/etc/nettools.conf`; edit that file to tune timeouts and probe speeds.
 
+## Why?
+
+One day I wondered "is there an easy way to view every local webpage on a network?" I searched it up and made a few small scripts, then I decided "you know what, lets just make a tweak." That is how this tool came to be. Its mostly a wrapper for other tools made by far smarter people, but it presents everything in an easy to understand way, which I like.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
